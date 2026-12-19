@@ -1,0 +1,344 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Yollora Rosy — Curated Saree Catalog</title>
+  <style>
+    :root {
+      --bg: #faf7f5;
+      --surface: #ffffff;
+      --ink: #231f20;
+      --muted: #665e60;
+      --accent: #7a2e43;
+      --accent-ink: #ffffff;
+      --border: #e7dfd9;
+      --ok: #1f5c46;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.45;
+    }
+    header {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 24px 18px;
+      text-align: center;
+    }
+    header h1 { margin: 0; font-size: 28px; letter-spacing: 0.4px; }
+    header p { margin: 6px 0 0; color: var(--muted); font-size: 14px; }
+    .container { max-width: 1120px; margin: 0 auto; padding: 20px 16px; }
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 18px;
+    }
+    .filters { display: flex; flex-wrap: wrap; gap: 8px; }
+    .chip {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink);
+      padding: 7px 13px;
+      border-radius: 999px;
+      font-size: 13px;
+      cursor: pointer;
+    }
+    .chip.active {
+      background: var(--accent);
+      color: var(--accent-ink);
+      border-color: var(--accent);
+    }
+    .search {
+      padding: 8px 12px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: var(--surface);
+      min-width: 220px;
+      font-size: 14px;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+      gap: 16px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+    .thumb {
+      height: 150px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      color: #fff;
+      font-weight: 600;
+    }
+    .badge {
+      align-self: flex-start;
+      font-size: 11px;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: rgba(0,0,0,0.45);
+    }
+    .status-sold { color: #ffd4d4; }
+    .card-body { padding: 14px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
+    .sku { font-size: 12px; color: var(--muted); }
+    .title { margin: 0; font-size: 16px; }
+    .specs { font-size: 13px; color: var(--muted); }
+    .price-row { display: flex; justify-content: space-between; align-items: center; margin-top: auto; padding-top: 6px; }
+    .price { font-weight: 700; font-size: 16px; }
+    .actions { display: flex; gap: 8px; margin-top: 8px; }
+    .btn {
+      flex: 1;
+      text-align: center;
+      text-decoration: none;
+      border: none;
+      border-radius: 8px;
+      padding: 9px 10px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .btn-primary { background: var(--ok); color: #fff; }
+    .btn-ghost { background: #f3ece8; color: var(--ink); }
+    .btn-disabled { background: #d6d0cc; color: #555; pointer-events: none; }
+    .rec-section {
+      margin-top: 32px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px;
+    }
+    .rec-section h2 { margin: 0 0 4px; font-size: 19px; }
+    .rec-sub { margin: 0 0 14px; font-size: 13px; color: var(--muted); }
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.55);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 50;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal {
+      background: var(--surface);
+      border-radius: 14px;
+      max-width: 520px;
+      width: 100%;
+      padding: 20px;
+      border: 1px solid var(--border);
+    }
+    .policies {
+      margin-top: 28px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .policies strong { color: var(--ink); }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Yollora Rosy</h1>
+    <p>Curated sarees • Tap any piece for specs, similar picks &amp; WhatsApp availability check</p>
+  </header>
+
+  <main class="container">
+    <div class="controls">
+      <div class="filters" id="filterChips"></div>
+      <input class="search" id="searchInput" type="search" placeholder="Search weave, code, color..." />
+    </div>
+
+    <section class="grid" id="catalogGrid"></section>
+
+    <section class="rec-section">
+      <h2 id="recTitle">Recommended for You</h2>
+      <p class="rec-sub" id="recSub">Matched by weave, occasion, price band, and your recent views.</p>
+      <div class="grid" id="recGrid"></div>
+    </section>
+
+    <section class="policies">
+      <p><strong>Color &amp; Lighting Note:</strong> Screen tones can vary from natural daylight. Confirm live stock on WhatsApp before paying.</p>
+      <p><strong>Dispatch &amp; Shipping:</strong> Dispatched from Andhra Pradesh after payment confirmation; courier/India Post tracking shared upon booking.</p>
+      <p><strong>Damage &amp; Exchange:</strong> Uncut parcel-opening video required for transit damage or wrong-item claims within 24 hours of delivery.</p>
+    </section>
+  </main>
+
+  <div class="modal-backdrop" id="detailModal" role="dialog" aria-modal="true">
+    <div class="modal">
+      <div id="modalContent"></div>
+      <div class="actions" style="margin-top: 16px;">
+        <button class="btn btn-ghost" id="closeModal" type="button">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const WHATSAPP_NUMBER = "919390371223";
+    const STORAGE_KEY = "yr_viewed_sarees_v1";
+
+    const CATALOG = [
+      { id: "YR-01", name: "Rose Dusk Linen Drape", fabric: "Linen", occasion: "Daily", colorFamily: "Rose", price: 1499, length: "5.5m", blouse: "Unstitched (0.8m)", available: true, grad: "linear-gradient(135deg,#9e4f63,#d49ba8)" },
+      { id: "YR-02", name: "Temple Mist Tissue", fabric: "Tissue", occasion: "Festive", colorFamily: "Gold", price: 2699, length: "5.5m", blouse: "Attached", available: true, grad: "linear-gradient(135deg,#8f6b28,#d6b36a)" },
+      { id: "YR-03", name: "Indigo Loom Cotton", fabric: "Cotton", occasion: "Work", colorFamily: "Blue", price: 1299, length: "5.5m", blouse: "Unstitched", available: true, grad: "linear-gradient(135deg,#25446b,#5d82ad)" },
+      { id: "YR-04", name: "Mulberry Berry Border", fabric: "Silk Blend", occasion: "Festive", colorFamily: "Rose", price: 3299, length: "5.5m", blouse: "Unstitched", available: true, grad: "linear-gradient(135deg,#661d36,#b55373)" },
+      { id: "YR-05", name: "Sage Breeze Organza", fabric: "Organza", occasion: "Party", colorFamily: "Green", price: 1899, length: "5.5m", blouse: "Separate", available: false, grad: "linear-gradient(135deg,#355e4c,#76a38f)" },
+      { id: "YR-06", name: "Sandstone Handloom Cotton", fabric: "Cotton", occasion: "Daily", colorFamily: "Gold", price: 1399, length: "5.5m", blouse: "Unstitched", available: true, grad: "linear-gradient(135deg,#8a6d52,#c4a88c)" }
+    ];
+
+    let activeFabric = "All";
+    let searchQuery = "";
+
+    function waLink(item) {
+      const msg = `Hi Yollora Rosy, is ${item.id} (${item.name}, ₹${item.price}) available? Please share dispatch details.`;
+      return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`;
+    }
+
+    function getViewed() {
+      try { return JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]"); }
+      catch { return []; }
+    }
+
+    function recordViewed(id) {
+      const next = [id, ...getViewed().filter(x => x !== id)].slice(0, 5);
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(next)); } catch {}
+    }
+
+    function getRecommendations(anchorId, limit = 3) {
+      const viewed = getViewed();
+      const seedId = anchorId || viewed[0];
+      const anchor = CATALOG.find(x => x.id === seedId);
+      const pool = CATALOG.filter(x => x.id !== seedId && x.available);
+      if (!anchor) return CATALOG.filter(x => x.available).slice(0, limit);
+
+      return pool
+        .map(item => {
+          let score = 0;
+          if (item.fabric === anchor.fabric) score += 4;
+          if (item.occasion === anchor.occasion) score += 2;
+          if (Math.abs(item.price - anchor.price) <= 700) score += 2;
+          if (item.colorFamily === anchor.colorFamily) score += 1;
+          if (!viewed.includes(item.id)) score += 1;
+          return { item, score };
+        })
+        .sort((a, b) => b.score - a.score)
+        .slice(0, limit)
+        .map(e => e.item);
+    }
+
+    function cardHTML(item, compact = false) {
+      const statusText = item.available ? "Available" : "Sold Out";
+      const btnClass = item.available ? "btn btn-primary" : "btn btn-disabled";
+      return `
+        <article class="card">
+          <div class="thumb" style="background:${item.grad}">
+            <span class="badge ${item.available ? "" : "status-sold"}">${statusText}</span>
+            <span>${item.fabric} • ${item.occasion}</span>
+          </div>
+          <div class="card-body">
+            <div class="sku">${item.id}</div>
+            <h3 class="title">${item.name}</h3>
+            ${compact ? "" : `<div class="specs">${item.length} • Blouse: ${item.blouse}</div>`}
+            <div class="price-row">
+              <span class="price">₹${item.price.toLocaleString("en-IN")}</span>
+            </div>
+            <div class="actions">
+              <button class="btn btn-ghost" type="button" onclick="openDetail('${item.id}')">Details</button>
+              <a class="${btnClass}" href="${waLink(item)}" target="_blank" rel="noopener">WhatsApp</a>
+            </div>
+          </div>
+        </article>
+      `;
+    }
+
+    function renderFilters() {
+      const fabrics = ["All", ...new Set(CATALOG.map(x => x.fabric))];
+      const el = document.getElementById("filterChips");
+      el.innerHTML = fabrics.map(f =>
+        `<button class="chip ${f === activeFabric ? "active" : ""}" type="button" onclick="setFabric('${f}')">${f}</button>`
+      ).join("");
+    }
+
+    function setFabric(f) {
+      activeFabric = f;
+      renderFilters();
+      renderCatalog();
+    }
+
+    function renderCatalog() {
+      const q = searchQuery.trim().toLowerCase();
+      const filtered = CATALOG.filter(item => {
+        const fabricMatch = activeFabric === "All" || item.fabric === activeFabric;
+        const textMatch = !q || `${item.id} ${item.name} ${item.fabric} ${item.occasion} ${item.colorFamily}`.toLowerCase().includes(q);
+        return fabricMatch && textMatch;
+      });
+      document.getElementById("catalogGrid").innerHTML =
+        filtered.map(item => cardHTML(item)).join("") || "<p>No matching sarees found.</p>";
+    }
+
+    function renderRecommendations(anchorId = null) {
+      const viewed = getViewed();
+      const seedId = anchorId || viewed[0];
+      const anchor = CATALOG.find(x => x.id === seedId);
+      const recs = getRecommendations(seedId, 3);
+
+      document.getElementById("recTitle").textContent = anchor
+        ? `Similar to ${anchor.name}`
+        : "Recommended for You";
+      document.getElementById("recSub").textContent = anchor
+        ? `Matched against ${anchor.fabric}, ${anchor.occasion} wear, and price band.`
+        : "Tap Details on any saree to personalize recommendations.";
+      document.getElementById("recGrid").innerHTML = recs.map(item => cardHTML(item, true)).join("");
+    }
+
+    function openDetail(id) {
+      const item = CATALOG.find(x => x.id === id);
+      if (!item) return;
+      recordViewed(id);
+      renderRecommendations(id);
+
+      document.getElementById("modalContent").innerHTML = `
+        <div class="thumb" style="background:${item.grad}; border-radius:10px; margin-bottom:12px;">
+          <span class="badge">${item.available ? "Available" : "Sold Out"}</span>
+          <span>${item.id} • ${item.colorFamily}</span>
+        </div>
+        <h3 style="margin:0 0 6px;">${item.name}</h3>
+        <p style="margin:0 0 10px; font-weight:700;">₹${item.price.toLocaleString("en-IN")}</p>
+        <p style="margin:0 0 6px; font-size:14px;">Weave: ${item.fabric} | Occasion: ${item.occasion}</p>
+        <p style="margin:0 0 12px; font-size:14px;">Length: ${item.length} | Blouse: ${item.blouse}</p>
+        <a class="${item.available ? "btn btn-primary" : "btn btn-disabled"}" style="display:block;" href="${waLink(item)}" target="_blank" rel="noopener">Confirm Availability on WhatsApp</a>
+      `;
+      document.getElementById("detailModal").classList.add("open");
+    }
+
+    document.getElementById("closeModal").addEventListener("click", () => {
+      document.getElementById("detailModal").classList.remove("open");
+    });
+    document.getElementById("searchInput").addEventListener("input", (e) => {
+      searchQuery = e.target.value;
+      renderCatalog();
+    });
+
+    renderFilters();
+    renderCatalog();
+    renderRecommendations();
+  </script>
+</body>
+</html>
