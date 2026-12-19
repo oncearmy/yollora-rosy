@@ -1,344 +1,504 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Yollora Rosy — Curated Saree Catalog</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Yollora Rosy — Catalog</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Plus+Jakarta+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #faf7f5;
+      --bg: #faf7f4;
       --surface: #ffffff;
-      --ink: #231f20;
-      --muted: #665e60;
-      --accent: #7a2e43;
+      --ink: #1f1a18;
+      --muted: #6e625c;
+      --border: #e8dfd8;
+      --accent: #8c4a52;
       --accent-ink: #ffffff;
-      --border: #e7dfd9;
-      --ok: #1f5c46;
     }
-    * { box-sizing: border-box; }
-    body {
+
+    * {
+      box-sizing: border-box;
       margin: 0;
-      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      padding: 0;
+    }
+
+    body {
       background: var(--bg);
       color: var(--ink);
-      line-height: 1.45;
+      font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
     }
+
     header {
-      background: var(--surface);
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(250, 247, 244, 0.92);
+      backdrop-filter: blur(10px);
       border-bottom: 1px solid var(--border);
-      padding: 24px 18px;
-      text-align: center;
+      padding: 18px 20px;
     }
-    header h1 { margin: 0; font-size: 28px; letter-spacing: 0.4px; }
-    header p { margin: 6px 0 0; color: var(--muted); font-size: 14px; }
-    .container { max-width: 1120px; margin: 0 auto; padding: 20px 16px; }
-    .controls {
+
+    .header-inner {
+      max-width: 1120px;
+      margin: 0 auto;
       display: flex;
       flex-wrap: wrap;
-      gap: 10px;
       align-items: center;
       justify-content: space-between;
-      margin-bottom: 18px;
+      gap: 14px;
     }
-    .filters { display: flex; flex-wrap: wrap; gap: 8px; }
-    .chip {
-      border: 1px solid var(--border);
-      background: var(--surface);
+
+    .brand {
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: 1.85rem;
+      font-weight: 500;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
       color: var(--ink);
-      padding: 7px 13px;
-      border-radius: 999px;
-      font-size: 13px;
-      cursor: pointer;
+      text-decoration: none;
     }
-    .chip.active {
-      background: var(--accent);
-      color: var(--accent-ink);
-      border-color: var(--accent);
+
+    .filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
     }
-    .search {
-      padding: 8px 12px;
+
+    .filter-btn {
+      background: transparent;
       border: 1px solid var(--border);
-      border-radius: 8px;
-      background: var(--surface);
-      min-width: 220px;
-      font-size: 14px;
+      color: var(--muted);
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      letter-spacing: 0.04em;
+      cursor: pointer;
+      transition: all 0.2s ease;
     }
+
+    .filter-btn:hover,
+    .filter-btn.active {
+      background: var(--ink);
+      border-color: var(--ink);
+      color: #ffffff;
+    }
+
+    main {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 32px 20px 72px;
+    }
+
+    .intro {
+      margin-bottom: 28px;
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .intro h1 {
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: 1.5rem;
+      font-weight: 500;
+      font-style: italic;
+      color: var(--muted);
+    }
+
+    .count {
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
     .grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
-      gap: 16px;
+      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+      gap: 28px;
     }
+
     .card {
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 12px;
+      border-radius: 14px;
       overflow: hidden;
       display: flex;
       flex-direction: column;
     }
-    .thumb {
-      height: 150px;
-      padding: 14px;
+
+    .gallery {
+      position: relative;
+      aspect-ratio: 3 / 4;
+      background: #f1ebe6;
+      overflow: hidden;
+    }
+
+    .gallery img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      cursor: zoom-in;
+    }
+
+    .nav-btn {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: none;
+      background: rgba(255, 255, 255, 0.88);
+      color: var(--ink);
+      font-size: 1.1rem;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+    }
+
+    .nav-btn.prev { left: 10px; }
+    .nav-btn.next { right: 10px; }
+
+    .dots {
+      position: absolute;
+      bottom: 10px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      gap: 5px;
+      padding: 4px 8px;
+      border-radius: 999px;
+      background: rgba(31, 26, 24, 0.45);
+    }
+
+    .dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      border: none;
+      background: rgba(255, 255, 255, 0.5);
+      cursor: pointer;
+      padding: 0;
+    }
+
+    .dot.active {
+      background: #ffffff;
+      transform: scale(1.2);
+    }
+
+    .card-body {
+      padding: 16px 18px 18px;
       display: flex;
       flex-direction: column;
-      justify-content: space-between;
-      color: #fff;
-      font-weight: 600;
-    }
-    .badge {
-      align-self: flex-start;
-      font-size: 11px;
-      padding: 3px 8px;
-      border-radius: 999px;
-      background: rgba(0,0,0,0.45);
-    }
-    .status-sold { color: #ffd4d4; }
-    .card-body { padding: 14px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
-    .sku { font-size: 12px; color: var(--muted); }
-    .title { margin: 0; font-size: 16px; }
-    .specs { font-size: 13px; color: var(--muted); }
-    .price-row { display: flex; justify-content: space-between; align-items: center; margin-top: auto; padding-top: 6px; }
-    .price { font-weight: 700; font-size: 16px; }
-    .actions { display: flex; gap: 8px; margin-top: 8px; }
-    .btn {
+      gap: 12px;
       flex: 1;
-      text-align: center;
+    }
+
+    .meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .category {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--muted);
+    }
+
+    .price {
+      font-size: 1.05rem;
+      font-weight: 500;
+      color: var(--ink);
+    }
+
+    .wa-btn {
+      margin-top: auto;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      padding: 11px 14px;
+      border-radius: 10px;
+      background: var(--accent);
+      color: var(--accent-ink);
       text-decoration: none;
-      border: none;
-      border-radius: 8px;
-      padding: 9px 10px;
-      font-size: 13px;
-      font-weight: 600;
-      cursor: pointer;
+      font-size: 0.88rem;
+      font-weight: 500;
+      letter-spacing: 0.02em;
+      transition: opacity 0.2s ease;
     }
-    .btn-primary { background: var(--ok); color: #fff; }
-    .btn-ghost { background: #f3ece8; color: var(--ink); }
-    .btn-disabled { background: #d6d0cc; color: #555; pointer-events: none; }
-    .rec-section {
-      margin-top: 32px;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 18px;
+
+    .wa-btn:hover {
+      opacity: 0.92;
     }
-    .rec-section h2 { margin: 0 0 4px; font-size: 19px; }
-    .rec-sub { margin: 0 0 14px; font-size: 13px; color: var(--muted); }
-    .modal-backdrop {
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 24px 20px;
+      text-align: center;
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    /* Lightbox */
+    .lightbox {
       position: fixed;
       inset: 0;
-      background: rgba(0,0,0,0.55);
+      z-index: 50;
+      background: rgba(20, 16, 15, 0.92);
       display: none;
       align-items: center;
       justify-content: center;
-      padding: 16px;
-      z-index: 50;
-    }
-    .modal-backdrop.open { display: flex; }
-    .modal {
-      background: var(--surface);
-      border-radius: 14px;
-      max-width: 520px;
-      width: 100%;
       padding: 20px;
-      border: 1px solid var(--border);
     }
-    .policies {
-      margin-top: 28px;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 18px;
-      font-size: 13px;
-      color: var(--muted);
+
+    .lightbox.open {
+      display: flex;
     }
-    .policies strong { color: var(--ink); }
+
+    .lightbox img {
+      max-width: 100%;
+      max-height: 88vh;
+      border-radius: 10px;
+      object-fit: contain;
+    }
+
+    .lb-close {
+      position: fixed;
+      top: 18px;
+      right: 20px;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      background: rgba(0, 0, 0, 0.45);
+      color: #ffffff;
+      font-size: 1.3rem;
+      cursor: pointer;
+    }
   </style>
 </head>
 <body>
   <header>
-    <h1>Yollora Rosy</h1>
-    <p>Curated sarees • Tap any piece for specs, similar picks &amp; WhatsApp availability check</p>
+    <div class="header-inner">
+      <a class="brand" href="#">Yollora Rosy</a>
+      <div class="filters" id="filters" role="tablist" aria-label="Categories"></div>
+    </div>
   </header>
 
-  <main class="container">
-    <div class="controls">
-      <div class="filters" id="filterChips"></div>
-      <input class="search" id="searchInput" type="search" placeholder="Search weave, code, color..." />
+  <main>
+    <div class="intro">
+      <h1>Curated drape edits</h1>
+      <span class="count" id="count"></span>
     </div>
-
-    <section class="grid" id="catalogGrid"></section>
-
-    <section class="rec-section">
-      <h2 id="recTitle">Recommended for You</h2>
-      <p class="rec-sub" id="recSub">Matched by weave, occasion, price band, and your recent views.</p>
-      <div class="grid" id="recGrid"></div>
-    </section>
-
-    <section class="policies">
-      <p><strong>Color &amp; Lighting Note:</strong> Screen tones can vary from natural daylight. Confirm live stock on WhatsApp before paying.</p>
-      <p><strong>Dispatch &amp; Shipping:</strong> Dispatched from Andhra Pradesh after payment confirmation; courier/India Post tracking shared upon booking.</p>
-      <p><strong>Damage &amp; Exchange:</strong> Uncut parcel-opening video required for transit damage or wrong-item claims within 24 hours of delivery.</p>
-    </section>
+    <section class="grid" id="catalog" aria-live="polite"></section>
   </main>
 
-  <div class="modal-backdrop" id="detailModal" role="dialog" aria-modal="true">
-    <div class="modal">
-      <div id="modalContent"></div>
-      <div class="actions" style="margin-top: 16px;">
-        <button class="btn btn-ghost" id="closeModal" type="button">Close</button>
-      </div>
-    </div>
+  <footer>
+    Yollora Rosy · WhatsApp Inquiries: +91 93903 71223
+  </footer>
+
+  <div class="lightbox" id="lightbox" aria-hidden="true">
+    <button class="lb-close" id="lbClose" aria-label="Close preview">&times;</button>
+    <img id="lbImg" alt="Saree preview" />
   </div>
 
   <script>
     const WHATSAPP_NUMBER = "919390371223";
-    const STORAGE_KEY = "yr_viewed_sarees_v1";
 
-    const CATALOG = [
-      { id: "YR-01", name: "Rose Dusk Linen Drape", fabric: "Linen", occasion: "Daily", colorFamily: "Rose", price: 1499, length: "5.5m", blouse: "Unstitched (0.8m)", available: true, grad: "linear-gradient(135deg,#9e4f63,#d49ba8)" },
-      { id: "YR-02", name: "Temple Mist Tissue", fabric: "Tissue", occasion: "Festive", colorFamily: "Gold", price: 2699, length: "5.5m", blouse: "Attached", available: true, grad: "linear-gradient(135deg,#8f6b28,#d6b36a)" },
-      { id: "YR-03", name: "Indigo Loom Cotton", fabric: "Cotton", occasion: "Work", colorFamily: "Blue", price: 1299, length: "5.5m", blouse: "Unstitched", available: true, grad: "linear-gradient(135deg,#25446b,#5d82ad)" },
-      { id: "YR-04", name: "Mulberry Berry Border", fabric: "Silk Blend", occasion: "Festive", colorFamily: "Rose", price: 3299, length: "5.5m", blouse: "Unstitched", available: true, grad: "linear-gradient(135deg,#661d36,#b55373)" },
-      { id: "YR-05", name: "Sage Breeze Organza", fabric: "Organza", occasion: "Party", colorFamily: "Green", price: 1899, length: "5.5m", blouse: "Separate", available: false, grad: "linear-gradient(135deg,#355e4c,#76a38f)" },
-      { id: "YR-06", name: "Sandstone Handloom Cotton", fabric: "Cotton", occasion: "Daily", colorFamily: "Gold", price: 1399, length: "5.5m", blouse: "Unstitched", available: true, grad: "linear-gradient(135deg,#8a6d52,#c4a88c)" }
+    const CATEGORIES = [
+      "All",
+      "Heavy",
+      "Aesthetic",
+      "Movies & Drama",
+      "Ethic",
+      "Simple"
     ];
 
-    let activeFabric = "All";
-    let searchQuery = "";
+    // Internal `mudae` is intentionally omitted from UI rendering & WhatsApp drafts.
+    const sarees = [
+      {
+        id: "heavy-1",
+        category: "Heavy",
+        price: "₹2,499",
+        images: [
+          "./images/heavy/saree1/IMG-20260907-WA0283(1).jpg",
+          "./images/heavy/saree1/IMG-20260907-WA0284(1).jpg",
+          "./images/heavy/saree1/IMG-20260907-WA0285(1).jpg",
+          "./images/heavy/saree1/IMG-20260907-WA0286(1).jpg",
+          "./images/heavy/saree1/IMG-20260907-WA0287(1).jpg",
+          "./images/heavy/saree1/IMG-20260907-WA0288(1).jpg",
+          "./images/heavy/saree1/IMG-20260907-WA0289(1).jpg",
+          "./images/heavy/saree1/IMG-20260907-WA0290(1).jpg",
+          "./images/heavy/saree1/IMG-20260907-WA0291(1).jpg",
+          "./images/heavy/saree1/IMG-20260907-WA0292(1).jpg",
+          "./images/heavy/saree1/IMG-20260907-WA0293(1).jpg"
+        ],
+        mudae: "Muralidhar creation"
+      }
+    ];
 
-    function waLink(item) {
-      const msg = `Hi Yollora Rosy, is ${item.id} (${item.name}, ₹${item.price}) available? Please share dispatch details.`;
-      return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`;
-    }
+    let activeCategory = "All";
+    const slideIndex = {};
+    sarees.forEach((s) => {
+      slideIndex[s.id] = 0;
+    });
 
-    function getViewed() {
-      try { return JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]"); }
-      catch { return []; }
-    }
+    const filtersEl = document.getElementById("filters");
+    const catalogEl = document.getElementById("catalog");
+    const countEl = document.getElementById("count");
+    const lightboxEl = document.getElementById("lightbox");
+    const lbImgEl = document.getElementById("lbImg");
+    const lbCloseEl = document.getElementById("lbClose");
 
-    function recordViewed(id) {
-      const next = [id, ...getViewed().filter(x => x !== id)].slice(0, 5);
-      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(next)); } catch {}
-    }
-
-    function getRecommendations(anchorId, limit = 3) {
-      const viewed = getViewed();
-      const seedId = anchorId || viewed[0];
-      const anchor = CATALOG.find(x => x.id === seedId);
-      const pool = CATALOG.filter(x => x.id !== seedId && x.available);
-      if (!anchor) return CATALOG.filter(x => x.available).slice(0, limit);
-
-      return pool
-        .map(item => {
-          let score = 0;
-          if (item.fabric === anchor.fabric) score += 4;
-          if (item.occasion === anchor.occasion) score += 2;
-          if (Math.abs(item.price - anchor.price) <= 700) score += 2;
-          if (item.colorFamily === anchor.colorFamily) score += 1;
-          if (!viewed.includes(item.id)) score += 1;
-          return { item, score };
-        })
-        .sort((a, b) => b.score - a.score)
-        .slice(0, limit)
-        .map(e => e.item);
-    }
-
-    function cardHTML(item, compact = false) {
-      const statusText = item.available ? "Available" : "Sold Out";
-      const btnClass = item.available ? "btn btn-primary" : "btn btn-disabled";
-      return `
-        <article class="card">
-          <div class="thumb" style="background:${item.grad}">
-            <span class="badge ${item.available ? "" : "status-sold"}">${statusText}</span>
-            <span>${item.fabric} • ${item.occasion}</span>
-          </div>
-          <div class="card-body">
-            <div class="sku">${item.id}</div>
-            <h3 class="title">${item.name}</h3>
-            ${compact ? "" : `<div class="specs">${item.length} • Blouse: ${item.blouse}</div>`}
-            <div class="price-row">
-              <span class="price">₹${item.price.toLocaleString("en-IN")}</span>
-            </div>
-            <div class="actions">
-              <button class="btn btn-ghost" type="button" onclick="openDetail('${item.id}')">Details</button>
-              <a class="${btnClass}" href="${waLink(item)}" target="_blank" rel="noopener">WhatsApp</a>
-            </div>
-          </div>
-        </article>
-      `;
+    function buildWhatsAppUrl(item) {
+      const text = `Hi Yollora Rosy, I'd like to inquire about ${item.category} (${item.id}) priced at ${item.price}.`;
+      return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(text)}`;
     }
 
     function renderFilters() {
-      const fabrics = ["All", ...new Set(CATALOG.map(x => x.fabric))];
-      const el = document.getElementById("filterChips");
-      el.innerHTML = fabrics.map(f =>
-        `<button class="chip ${f === activeFabric ? "active" : ""}" type="button" onclick="setFabric('${f}')">${f}</button>`
-      ).join("");
-    }
-
-    function setFabric(f) {
-      activeFabric = f;
-      renderFilters();
-      renderCatalog();
+      filtersEl.innerHTML = "";
+      CATEGORIES.forEach((cat) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = `filter-btn${cat === activeCategory ? " active" : ""}`;
+        btn.textContent = cat;
+        btn.addEventListener("click", () => {
+          activeCategory = cat;
+          renderFilters();
+          renderCatalog();
+        });
+        filtersEl.appendChild(btn);
+      });
     }
 
     function renderCatalog() {
-      const q = searchQuery.trim().toLowerCase();
-      const filtered = CATALOG.filter(item => {
-        const fabricMatch = activeFabric === "All" || item.fabric === activeFabric;
-        const textMatch = !q || `${item.id} ${item.name} ${item.fabric} ${item.occasion} ${item.colorFamily}`.toLowerCase().includes(q);
-        return fabricMatch && textMatch;
+      const visible =
+        activeCategory === "All"
+          ? sarees
+          : sarees.filter((item) => item.category === activeCategory);
+
+      countEl.textContent = `${visible.length} ${visible.length === 1 ? "piece" : "pieces"}`;
+      catalogEl.innerHTML = "";
+
+      if (visible.length === 0) {
+        catalogEl.innerHTML = `<p class="count">No sarees in this category yet.</p>`;
+        return;
+      }
+
+      visible.forEach((item) => {
+        const total = item.images.length;
+        const current = slideIndex[item.id] % total;
+
+        const card = document.createElement("article");
+        card.className = "card";
+
+        const gallery = document.createElement("div");
+        gallery.className = "gallery";
+
+        const img = document.createElement("img");
+        img.src = item.images[current];
+        img.alt = `${item.category} photo ${current + 1}`;
+        img.loading = "lazy";
+        img.addEventListener("click", () => openLightbox(item.images[current], img.alt));
+        gallery.appendChild(img);
+
+        if (total > 1) {
+          const prev = document.createElement("button");
+          prev.type = "button";
+          prev.className = "nav-btn prev";
+          prev.setAttribute("aria-label", "Previous photo");
+          prev.textContent = "‹";
+          prev.addEventListener("click", (e) => {
+            e.stopPropagation();
+            slideIndex[item.id] = (current - 1 + total) % total;
+            renderCatalog();
+          });
+
+          const next = document.createElement("button");
+          next.type = "button";
+          next.className = "nav-btn next";
+          next.setAttribute("aria-label", "Next photo");
+          next.textContent = "›";
+          next.addEventListener("click", (e) => {
+            e.stopPropagation();
+            slideIndex[item.id] = (current + 1) % total;
+            renderCatalog();
+          });
+
+          const dots = document.createElement("div");
+          dots.className = "dots";
+          item.images.forEach((_, idx) => {
+            const dot = document.createElement("button");
+            dot.type = "button";
+            dot.className = `dot${idx === current ? " active" : ""}`;
+            dot.setAttribute("aria-label", `View photo ${idx + 1}`);
+            dot.addEventListener("click", (e) => {
+              e.stopPropagation();
+              slideIndex[item.id] = idx;
+              renderCatalog();
+            });
+            dots.appendChild(dot);
+          });
+
+          gallery.append(prev, next, dots);
+        }
+
+        const body = document.createElement("div");
+        body.className = "card-body";
+
+        const meta = document.createElement("div");
+        meta.className = "meta";
+        meta.innerHTML = `
+          <span class="category">${item.category}</span>
+          <span class="price">${item.price}</span>
+        `;
+
+        const wa = document.createElement("a");
+        wa.className = "wa-btn";
+        wa.href = buildWhatsAppUrl(item);
+        wa.target = "_blank";
+        wa.rel = "noopener noreferrer";
+        wa.textContent = "Inquire on WhatsApp";
+
+        body.append(meta, wa);
+        card.append(gallery, body);
+        catalogEl.appendChild(card);
       });
-      document.getElementById("catalogGrid").innerHTML =
-        filtered.map(item => cardHTML(item)).join("") || "<p>No matching sarees found.</p>";
     }
 
-    function renderRecommendations(anchorId = null) {
-      const viewed = getViewed();
-      const seedId = anchorId || viewed[0];
-      const anchor = CATALOG.find(x => x.id === seedId);
-      const recs = getRecommendations(seedId, 3);
-
-      document.getElementById("recTitle").textContent = anchor
-        ? `Similar to ${anchor.name}`
-        : "Recommended for You";
-      document.getElementById("recSub").textContent = anchor
-        ? `Matched against ${anchor.fabric}, ${anchor.occasion} wear, and price band.`
-        : "Tap Details on any saree to personalize recommendations.";
-      document.getElementById("recGrid").innerHTML = recs.map(item => cardHTML(item, true)).join("");
+    function openLightbox(src, alt) {
+      lbImgEl.src = src;
+      lbImgEl.alt = alt;
+      lightboxEl.classList.add("open");
+      lightboxEl.setAttribute("aria-hidden", "false");
     }
 
-    function openDetail(id) {
-      const item = CATALOG.find(x => x.id === id);
-      if (!item) return;
-      recordViewed(id);
-      renderRecommendations(id);
-
-      document.getElementById("modalContent").innerHTML = `
-        <div class="thumb" style="background:${item.grad}; border-radius:10px; margin-bottom:12px;">
-          <span class="badge">${item.available ? "Available" : "Sold Out"}</span>
-          <span>${item.id} • ${item.colorFamily}</span>
-        </div>
-        <h3 style="margin:0 0 6px;">${item.name}</h3>
-        <p style="margin:0 0 10px; font-weight:700;">₹${item.price.toLocaleString("en-IN")}</p>
-        <p style="margin:0 0 6px; font-size:14px;">Weave: ${item.fabric} | Occasion: ${item.occasion}</p>
-        <p style="margin:0 0 12px; font-size:14px;">Length: ${item.length} | Blouse: ${item.blouse}</p>
-        <a class="${item.available ? "btn btn-primary" : "btn btn-disabled"}" style="display:block;" href="${waLink(item)}" target="_blank" rel="noopener">Confirm Availability on WhatsApp</a>
-      `;
-      document.getElementById("detailModal").classList.add("open");
+    function closeLightbox() {
+      lightboxEl.classList.remove("open");
+      lightboxEl.setAttribute("aria-hidden", "true");
     }
 
-    document.getElementById("closeModal").addEventListener("click", () => {
-      document.getElementById("detailModal").classList.remove("open");
+    lbCloseEl.addEventListener("click", closeLightbox);
+    lightboxEl.addEventListener("click", (e) => {
+      if (e.target === lightboxEl) closeLightbox();
     });
-    document.getElementById("searchInput").addEventListener("input", (e) => {
-      searchQuery = e.target.value;
-      renderCatalog();
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") closeLightbox();
     });
 
     renderFilters();
     renderCatalog();
-    renderRecommendations();
   </script>
 </body>
 </html>
