@@ -303,19 +303,80 @@
       align-items: center;
       justify-content: center;
       padding: 20px;
+      touch-action: pan-y;
     }
 
     .lightbox.open {
       display: flex;
     }
 
+    #lbStage {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
     .lightbox img,
     .lightbox video {
       max-width: 100%;
-      max-height: 88vh;
+      max-height: 84vh;
       border-radius: 10px;
       object-fit: contain;
     }
+
+    .lb-nav {
+      position: fixed;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      background: rgba(255, 255, 255, 0.9);
+      color: var(--ink);
+      font-size: 1.5rem;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      z-index: 52;
+    }
+
+    .lb-nav.prev { left: 16px; }
+    .lb-nav.next { right: 16px; }
+    .lb-nav[hidden] { display: none; }
+
+    .lb-counter {
+      position: fixed;
+      top: 24px;
+      left: 20px;
+      color: #ffffff;
+      font-size: 0.85rem;
+      letter-spacing: 0.05em;
+      background: rgba(0, 0, 0, 0.45);
+      padding: 6px 12px;
+      border-radius: 999px;
+      z-index: 52;
+    }
+
+    .lb-dots {
+      position: fixed;
+      bottom: 22px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      max-width: 90vw;
+      gap: 6px;
+      padding: 6px 10px;
+      border-radius: 999px;
+      background: rgba(0, 0, 0, 0.55);
+      z-index: 52;
+    }
+
+    .lb-dots[hidden] { display: none; }
 
     .lb-close {
       position: fixed;
@@ -329,6 +390,7 @@
       color: #ffffff;
       font-size: 1.3rem;
       cursor: pointer;
+      z-index: 52;
     }
   </style>
 </head>
@@ -354,8 +416,12 @@
   </footer>
 
   <div class="lightbox" id="lightbox" aria-hidden="true">
+    <span class="lb-counter" id="lbCounter"></span>
     <button class="lb-close" id="lbClose" aria-label="Close preview">&times;</button>
+    <button class="lb-nav prev" id="lbPrev" aria-label="Previous photo">&#8249;</button>
     <div id="lbStage"></div>
+    <button class="lb-nav next" id="lbNext" aria-label="Next photo">&#8250;</button>
+    <div class="lb-dots" id="lbDots"></div>
   </div>
 
   <script>
@@ -1179,7 +1245,15 @@ Weight: 550 GRAM APPROX`
     const countEl = document.getElementById("count");
     const lightboxEl = document.getElementById("lightbox");
     const lbStageEl = document.getElementById("lbStage");
+    const lbCounterEl = document.getElementById("lbCounter");
     const lbCloseEl = document.getElementById("lbClose");
+    const lbPrevEl = document.getElementById("lbPrev");
+    const lbNextEl = document.getElementById("lbNext");
+    const lbDotsEl = document.getElementById("lbDots");
+
+    let activeLightboxItem = null;
+    let activeLightboxIndex = 0;
+    let touchStartX = 0;
 
     function isVideo(src) {
       return /\.(mp4|webm|ogg)(\?.*)?$/i.test(src);
@@ -1266,7 +1340,7 @@ Weight: 550 GRAM APPROX`
           img.src = currentSrc;
           img.alt = `${item.category} photo ${current + 1}`;
           img.loading = "lazy";
-          img.addEventListener("click", () => openLightbox(currentSrc, img.alt));
+          img.addEventListener("click", () => openLightbox(item, current));
           gallery.appendChild(img);
         }
 
@@ -1359,7 +1433,15 @@ Weight: 550 GRAM APPROX`
       });
     }
 
-    function openLightbox(src, alt) {
+    function renderLightboxSlide() {
+      if (!activeLightboxItem) return;
+      const total = activeLightboxItem.images.length;
+      activeLightboxIndex = ((activeLightboxIndex % total) + total) % total;
+      slideIndex[activeLightboxItem.id] = activeLightboxIndex;
+
+      const src = activeLightboxItem.images[activeLightboxIndex];
+      const alt = `${activeLightboxItem.category} photo ${activeLightboxIndex + 1}`;
+
       lbStageEl.innerHTML = "";
       if (isVideo(src)) {
         const video = document.createElement("video");
@@ -1367,6 +1449,7 @@ Weight: 550 GRAM APPROX`
         video.controls = true;
         video.autoplay = true;
         video.playsInline = true;
+        video.setAttribute("aria-label", alt);
         lbStageEl.appendChild(video);
       } else {
         const img = document.createElement("img");
@@ -1374,6 +1457,40 @@ Weight: 550 GRAM APPROX`
         img.alt = alt;
         lbStageEl.appendChild(img);
       }
+
+      lbCounterEl.textContent = `${activeLightboxIndex + 1} / ${total}`;
+      const hasMultiple = total > 1;
+      lbPrevEl.hidden = !hasMultiple;
+      lbNextEl.hidden = !hasMultiple;
+      lbDotsEl.hidden = !hasMultiple;
+
+      lbDotsEl.innerHTML = "";
+      if (hasMultiple) {
+        activeLightboxItem.images.forEach((_, idx) => {
+          const dot = document.createElement("button");
+          dot.type = "button";
+          dot.className = `dot${idx === activeLightboxIndex ? " active" : ""}`;
+          dot.setAttribute("aria-label", `Preview photo ${idx + 1}`);
+          dot.addEventListener("click", (e) => {
+            e.stopPropagation();
+            activeLightboxIndex = idx;
+            renderLightboxSlide();
+          });
+          lbDotsEl.appendChild(dot);
+        });
+      }
+    }
+
+    function stepLightbox(delta) {
+      if (!activeLightboxItem || activeLightboxItem.images.length < 2) return;
+      activeLightboxIndex += delta;
+      renderLightboxSlide();
+    }
+
+    function openLightbox(item, index) {
+      activeLightboxItem = item;
+      activeLightboxIndex = index;
+      renderLightboxSlide();
       lightboxEl.classList.add("open");
       lightboxEl.setAttribute("aria-hidden", "false");
     }
@@ -1382,16 +1499,37 @@ Weight: 550 GRAM APPROX`
       const video = lbStageEl.querySelector("video");
       if (video) video.pause();
       lbStageEl.innerHTML = "";
+      activeLightboxItem = null;
       lightboxEl.classList.remove("open");
       lightboxEl.setAttribute("aria-hidden", "true");
     }
 
     lbCloseEl.addEventListener("click", closeLightbox);
-    lightboxEl.addEventListener("click", (e) => {
-      if (e.target === lightboxEl) closeLightbox();
+    lbPrevEl.addEventListener("click", (e) => {
+      e.stopPropagation();
+      stepLightbox(-1);
     });
+    lbNextEl.addEventListener("click", (e) => {
+      e.stopPropagation();
+      stepLightbox(1);
+    });
+    lightboxEl.addEventListener("click", (e) => {
+      if (e.target === lightboxEl || e.target === lbStageEl) closeLightbox();
+    });
+    lightboxEl.addEventListener("touchstart", (e) => {
+      touchStartX = e.changedTouches[0].clientX;
+    }, { passive: true });
+    lightboxEl.addEventListener("touchend", (e) => {
+      const dx = e.changedTouches[0].clientX - touchStartX;
+      if (Math.abs(dx) > 45) {
+        stepLightbox(dx < 0 ? 1 : -1);
+      }
+    }, { passive: true });
     document.addEventListener("keydown", (e) => {
+      if (!lightboxEl.classList.contains("open")) return;
       if (e.key === "Escape") closeLightbox();
+      if (e.key === "ArrowLeft") stepLightbox(-1);
+      if (e.key === "ArrowRight") stepLightbox(1);
     });
 
     renderFilters();
