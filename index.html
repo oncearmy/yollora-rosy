@@ -225,6 +225,38 @@
       color: var(--muted);
     }
 
+    .desc-toggle {
+      align-self: flex-start;
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--ink);
+      padding: 5px 11px;
+      border-radius: 8px;
+      font-size: 0.78rem;
+      cursor: pointer;
+      transition: background 0.15s ease;
+    }
+
+    .desc-toggle:hover {
+      background: var(--bg);
+    }
+
+    .desc-panel {
+      display: none;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 0.81rem;
+      color: var(--ink);
+      white-space: pre-line;
+      line-height: 1.55;
+    }
+
+    .desc-panel.open {
+      display: block;
+    }
+
     .wa-btn {
       margin-top: auto;
       display: inline-flex;
@@ -324,8 +356,10 @@
     const CATEGORIES = [
       "All",
       "Heavy",
+      "Classic modern",
       "Aesthetic",
       "Movies & Drama",
+      "Fancy",
       "Ethic",
       "Simple"
     ];
@@ -418,6 +452,48 @@
         mudae: "Malkin sarees"
       },
       {
+        id: "heavy-4",
+        category: "Heavy",
+        price: "₹1,799",
+        images: [
+          "./images/heavy/saree4/IMG-20261122-WA0113(1).jpg",
+          "./images/heavy/saree4/IMG-20261122-WA0114.jpg",
+          "./images/heavy/saree4/IMG-20261122-WA0115.jpg",
+          "./images/heavy/saree4/IMG-20261122-WA0116.jpg",
+          "./images/heavy/saree4/IMG-20261122-WA0117(1).jpg",
+          "./images/heavy/saree4/IMG-20261122-WA0118.jpg",
+          "./images/heavy/saree4/IMG-20261122-WA0120.jpg",
+          "./images/heavy/saree4/IMG-20261122-WA0121(2).jpg",
+          "./images/heavy/saree4/IMG-20261122-WA0123.jpg",
+          "./images/heavy/saree4/IMG-20261122-WA0124.jpg",
+          "./images/heavy/saree4/IMG-20261122-WA0125.jpg",
+          "./images/heavy/saree4/IMG-20261122-WA0126.jpg",
+          "./images/heavy/saree4/IMG-20261122-WA0127(1).jpg"
+        ],
+        mudae: "Ganapati collection"
+      },
+      {
+        id: "classic-modern-1",
+        category: "Classic modern",
+        price: "₹1,699",
+        images: [
+          "./images/Classic modern/saree1/IMG-20261022-WA0108.jpg",
+          "./images/Classic modern/saree1/IMG-20261022-WA0109.jpg",
+          "./images/Classic modern/saree1/IMG-20261022-WA0110.jpg",
+          "./images/Classic modern/saree1/IMG-20261022-WA0111.jpg",
+          "./images/Classic modern/saree1/IMG-20261022-WA0112.jpg",
+          "./images/Classic modern/saree1/IMG-20261022-WA0113.jpg",
+          "./images/Classic modern/saree1/IMG-20261022-WA0114.jpg",
+          "./images/Classic modern/saree1/IMG-20261022-WA0115.jpg",
+          "./images/Classic modern/saree1/IMG-20261022-WA0116.jpg",
+          "./images/Classic modern/saree1/IMG-20261022-WA0117.jpg",
+          "./images/Classic modern/saree1/IMG-20261022-WA0118.jpg",
+          "./images/Classic modern/saree1/IMG-20261022-WA0119.jpg",
+          "./images/Classic modern/saree1/IMG-20261022-WA0120.jpg"
+        ],
+        mudae: "Ganapati collection"
+      },
+      {
         id: "movies-1",
         category: "Movies & Drama",
         price: "₹1,499",
@@ -438,6 +514,21 @@
         mudae: "Malkin sarees"
       },
       {
+        id: "movies-2",
+        category: "Movies & Drama",
+        price: "₹1,799",
+        images: [
+          "./images/movies and dramas/saree2/IMG-20260724-WA0060.jpg",
+          "./images/movies and dramas/saree2/IMG-20260724-WA0061.jpg",
+          "./images/movies and dramas/saree2/IMG-20260724-WA0062(1).jpg",
+          "./images/movies and dramas/saree2/IMG-20260724-WA0063.jpg",
+          "./images/movies and dramas/saree2/IMG-20260724-WA0064.jpg",
+          "./images/movies and dramas/saree2/IMG-20260726-WA0104.jpg",
+          "./images/movies and dramas/saree2/IMG-20260726-WA0105.jpg"
+        ],
+        mudae: "Ganapati collection"
+      },
+      {
         id: "aesthetic-1",
         category: "Aesthetic",
         price: "₹1,199",
@@ -449,13 +540,97 @@
           "./images/aesthetic/saree1/IMG-20261124-WA0149(1).jpg"
         ],
         mudae: "Ganapati collection"
+      },
+      {
+        id: "aesthetic-2",
+        category: "Aesthetic",
+        price: "₹1,599",
+        images: [
+          "./images/aesthetic/saree2/IMG-20260821-WA0266.jpg",
+          "./images/aesthetic/saree2/IMG-20260821-WA0267.jpg",
+          "./images/aesthetic/saree2/IMG-20260821-WA0268.jpg",
+          "./images/aesthetic/saree2/IMG-20260821-WA0269.jpg",
+          "./images/aesthetic/saree2/IMG-20260821-WA0270.jpg",
+          "./images/aesthetic/saree2/IMG-20260821-WA0271.jpg"
+        ],
+        mudae: "Ganapati collection"
+      },
+      {
+        id: "aesthetic-3",
+        category: "Aesthetic",
+        price: "₹1,499",
+        images: [
+          "./images/aesthetic/saree3/IMG-20260728-WA0017.jpg",
+          "./images/aesthetic/saree3/IMG-20260728-WA0018.jpg",
+          "./images/aesthetic/saree3/IMG-20260728-WA0019.jpg",
+          "./images/aesthetic/saree3/IMG-20260728-WA0020.jpg",
+          "./images/aesthetic/saree3/IMG-20260728-WA0021.jpg",
+          "./images/aesthetic/saree3/IMG-20260728-WA0022.jpg",
+          "./images/aesthetic/saree3/IMG-20260728-WA0023.jpg",
+          "./images/aesthetic/saree3/IMG-20260728-WA0024.jpg",
+          "./images/aesthetic/saree3/IMG-20260728-WA0025.jpg",
+          "./images/aesthetic/saree3/IMG-20260728-WA0026.jpg",
+          "./images/aesthetic/saree3/IMG-20260728-WA0027.jpg",
+          "./images/aesthetic/saree3/IMG-20260728-WA0028.jpg",
+          "./images/aesthetic/saree3/IMG-20260728-WA0029.jpg",
+          "./images/aesthetic/saree3/IMG-20260728-WA0030(1).jpg",
+          "./images/aesthetic/saree3/IMG-20260728-WA0030.jpg",
+          "./images/aesthetic/saree3/IMG-20260728-WA0031(1).jpg",
+          "./images/aesthetic/saree3/IMG-20260728-WA0032.jpg"
+        ],
+        mudae: "Ganapati collection"
+      },
+      {
+        id: "aesthetic-4",
+        category: "Aesthetic",
+        price: "₹899",
+        images: [
+          "./images/aesthetic/saree4/IMG-20260719-WA0154(1).jpg",
+          "./images/aesthetic/saree4/IMG-20260719-WA0161(2).jpg",
+          "./images/aesthetic/saree4/IMG-20260719-WA0162(2).jpg",
+          "./images/aesthetic/saree4/IMG-20260719-WA0162(3).jpg",
+          "./images/aesthetic/saree4/IMG-20260719-WA0166(1).jpg",
+          "./images/aesthetic/saree4/IMG-20260719-WA0168(1).jpg"
+        ],
+        mudae: "Ganapati collection",
+        description: `Fabric: Carnchy chiffon
+
+Details :- Carnchy chiffon with multi embroidery work & Brush print saree with viscose sequence weaving blouse
+
+Saree length - 5.50 MTR
+Blouse length - 0.80 MTR
+
+💃 This saree will make you feel like a celebrity whenever you wear it 💃`
+      },
+      {
+        id: "fancy-1",
+        category: "Fancy",
+        price: "₹999",
+        images: [
+          "./images/fancy/saree1/IMG-20260825-WA0715(1).jpg",
+          "./images/fancy/saree1/IMG-20260825-WA0716(1).jpg",
+          "./images/fancy/saree1/IMG-20260825-WA0726(1).jpg",
+          "./images/fancy/saree1/IMG-20260825-WA0727(1).jpg",
+          "./images/fancy/saree1/IMG-20260825-WA0731(2).jpg",
+          "./images/fancy/saree1/IMG-20260825-WA0732(1).jpg",
+          "./images/fancy/saree1/IMG-20260825-WA0733(1).jpg",
+          "./images/fancy/saree1/IMG-20260825-WA0735(2).jpg",
+          "./images/fancy/saree1/IMG-20260825-WA0736.jpg",
+          "./images/fancy/saree1/IMG-20260825-WA0738(1).jpg",
+          "./images/fancy/saree1/IMG-20260825-WA0739(1).jpg",
+          "./images/fancy/saree1/IMG-20260825-WA0740(1).jpg",
+          "./images/fancy/saree1/IMG-20260825-WA0741(2).jpg"
+        ],
+        mudae: "Ganapati collection"
       }
     ];
 
     let activeCategory = "All";
     const slideIndex = {};
+    const descOpen = {};
     sarees.forEach((s) => {
       slideIndex[s.id] = 0;
+      descOpen[s.id] = false;
     });
 
     const filtersEl = document.getElementById("filters");
@@ -593,6 +768,27 @@
         desc.className = "desc";
         desc.textContent = item.mudae;
 
+        body.append(meta, desc);
+
+        if (item.description) {
+          const isOpen = Boolean(descOpen[item.id]);
+          const toggleBtn = document.createElement("button");
+          toggleBtn.type = "button";
+          toggleBtn.className = "desc-toggle";
+          toggleBtn.setAttribute("aria-expanded", String(isOpen));
+          toggleBtn.textContent = isOpen ? "Hide description" : "Description";
+          toggleBtn.addEventListener("click", () => {
+            descOpen[item.id] = !isOpen;
+            renderCatalog();
+          });
+
+          const panel = document.createElement("div");
+          panel.className = `desc-panel${isOpen ? " open" : ""}`;
+          panel.textContent = item.description;
+
+          body.append(toggleBtn, panel);
+        }
+
         const wa = document.createElement("a");
         wa.className = "wa-btn";
         wa.href = buildWhatsAppUrl(item);
@@ -600,7 +796,7 @@
         wa.rel = "noopener noreferrer";
         wa.textContent = "Inquire on WhatsApp";
 
-        body.append(meta, desc, wa);
+        body.append(wa);
         card.append(gallery, body);
         catalogEl.appendChild(card);
       });
