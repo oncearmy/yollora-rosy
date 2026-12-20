@@ -345,6 +345,7 @@
       <h1>Curated drape edits</h1>
       <span class="count" id="count"></span>
     </div>
+    <div id="errBanner" style="display:none;margin:0 0 16px;padding:12px 14px;border:1px solid #c94a4a;background:#fff4f4;color:#7a1f1f;border-radius:10px;font-size:0.85rem;white-space:pre-wrap;"></div>
     <section class="grid" id="catalog" aria-live="polite"></section>
   </main>
 
@@ -356,6 +357,16 @@
     <button class="lb-close" id="lbClose" aria-label="Close preview">&times;</button>
     <div id="lbStage"></div>
   </div>
+
+  <script>
+    window.addEventListener("error", (e) => {
+      const el = document.getElementById("errBanner");
+      if (el) {
+        el.style.display = "block";
+        el.textContent = `Script error: ${e.message} (line ${e.lineno || "?"})`;
+      }
+    });
+  </script>
 
   <script>
     const WHATSAPP_NUMBER = "919390371223";
@@ -499,7 +510,7 @@ Blouse 0.80 Mtr 👚
       {
         id: "classic-modern-1",
         category: "Classic modern",
-        price "₹1,699",
+        price: "₹1,699",
         images: [
           "./images/Classic modern/saree1/IMG-20261022-WA0108.jpg",
           "./images/Classic modern/saree1/IMG-20261022-WA0109.jpg",
@@ -512,3 +523,879 @@ Blouse 0.80 Mtr 👚
           "./images/Classic modern/saree1/IMG-20261022-WA0116.jpg",
           "./images/Classic modern/saree1/IMG-20261022-WA0117.jpg",
           "./images/Classic modern/saree1/IMG-20261022-WA0118.jpg",
+          "./images/Classic modern/saree1/IMG-20261022-WA0119.jpg",
+          "./images/Classic modern/saree1/IMG-20261022-WA0120.jpg"
+        ],
+        mudae: "Ganapati collection"
+      },
+      {
+        id: "movies-1",
+        category: "Movies & Drama",
+        price: "₹1,499",
+        images: [
+          "./images/movies and dramas/saree1/IMG-20261220-WA0021.jpg",
+          "./images/movies and dramas/saree1/IMG-20261220-WA0022.jpg",
+          "./images/movies and dramas/saree1/IMG-20261220-WA0023.jpg",
+          "./images/movies and dramas/saree1/IMG-20261220-WA0024.jpg",
+          "./images/movies and dramas/saree1/IMG-20261220-WA0025.jpg",
+          "./images/movies and dramas/saree1/IMG-20261220-WA0026.jpg",
+          "./images/movies and dramas/saree1/IMG-20261220-WA0027.jpg",
+          "./images/movies and dramas/saree1/IMG-20261220-WA0028.jpg",
+          "./images/movies and dramas/saree1/IMG-20261220-WA0029.jpg",
+          "./images/movies and dramas/saree1/IMG-20261220-WA0030.jpg",
+          "./images/movies and dramas/saree1/IMG-20261220-WA0031.jpg",
+          "./images/movies and dramas/saree1/IMG-20261220-WA0032.jpg"
+        ],
+        mudae: "Malkin sarees"
+      },
+      {
+        id: "movies-2",
+        category: "Movies & Drama",
+        price: "₹1,799",
+        images: [
+          "./images/movies and dramas/saree2/IMG-20260724-WA0060.jpg",
+          "./images/movies and dramas/saree2/IMG-20260724-WA0061.jpg",
+          "./images/movies and dramas/saree2/IMG-20260724-WA0062(1).jpg",
+          "./images/movies and dramas/saree2/IMG-20260724-WA0063.jpg",
+          "./images/movies and dramas/saree2/IMG-20260724-WA0064.jpg",
+          "./images/movies and dramas/saree2/IMG-20260726-WA0104.jpg",
+          "./images/movies and dramas/saree2/IMG-20260726-WA0105.jpg"
+        ],
+        mudae: "Ganapati collection"
+      },
+      {
+        id: "movies-3",
+        category: "Movies & Drama",
+        price: "₹1,499",
+        images: [
+          "./images/movies and dramas/saree3/IMG-20261124-WA0000.jpg",
+          "./images/movies and dramas/saree3/IMG-20261124-WA0001.jpg",
+          "./images/movies and dramas/saree3/IMG-20261124-WA0002.jpg",
+          "./images/movies and dramas/saree3/IMG-20261124-WA0003.jpg",
+          "./images/movies and dramas/saree3/IMG-20261124-WA0004.jpg",
+          "./images/movies and dramas/saree3/IMG-20261124-WA0005.jpg",
+          "./images/movies and dramas/saree3/IMG-20261124-WA0006.jpg",
+          "./images/movies and dramas/saree3/IMG-20261124-WA0007.jpg",
+          "./images/movies and dramas/saree3/IMG-20261124-WA0008.jpg",
+          "./images/movies and dramas/saree3/IMG-20261124-WA0009.jpg",
+          "./images/movies and dramas/saree3/IMG-20261124-WA0010.jpg",
+          "./images/movies and dramas/saree3/IMG-20261124-WA0011.jpg",
+          "./images/movies and dramas/saree3/IMG-20261124-WA0055.jpg"
+        ],
+        mudae: "Ganapati collection",
+        description: "Fabric - Soft Light Weight Chiffon Fabric With Heavy Beautiful Handwork In Body And Cutwork Bordar With Runing Blouse 👚"
+      },
+      {
+        id: "movies-4",
+        category: "Movies & Drama",
+        price: "₹1,499",
+        images: [
+          "./images/movies and dramas/saree4/IMG-20261124-WA0040.jpg",
+          "./images/movies and dramas/saree4/IMG-20261124-WA0041.jpg",
+          "./images/movies and dramas/saree4/IMG-20261124-WA0042.jpg",
+          "./images/movies and dramas/saree4/IMG-20261124-WA0043.jpg",
+          "./images/movies and dramas/saree4/IMG-20261124-WA0044.jpg",
+          "./images/movies and dramas/saree4/IMG-20261124-WA0045.jpg",
+          "./images/movies and dramas/saree4/IMG-20261124-WA0046.jpg",
+          "./images/movies and dramas/saree4/IMG-20261124-WA0047.jpg",
+          "./images/movies and dramas/saree4/IMG-20261124-WA0048.jpg",
+          "./images/movies and dramas/saree4/IMG-20261124-WA0049.jpg",
+          "./images/movies and dramas/saree4/IMG-20261124-WA0050.jpg",
+          "./images/movies and dramas/saree4/IMG-20261124-WA0051.jpg",
+          "./images/movies and dramas/saree4/IMG-20261124-WA0052.jpg",
+          "./images/movies and dramas/saree4/IMG-20261124-WA0053.jpg"
+        ],
+        mudae: "Ganapati collection",
+        description: `CELEBRATE THIS WEDDING SEASON WITH OUR ADOREABLE SAREE TO SHINE
+
+Georgette tissue silk saree with golden & silver Jari tissue patta weaving all over, embroidery scalloped border, and a matching Banglori embroidery work blouse. Perfect blend of luxe & elegance for weddings or grand events 🌟.
+
+“Float like a whisper – lightweight elegance for the modern you.”`
+      },
+      {
+        id: "movies-5",
+        category: "Movies & Drama",
+        price: "₹1,499",
+        images: [
+          "./images/movies and dramas/saree5/IMG-20261020-WA0709.jpg",
+          "./images/movies and dramas/saree5/IMG-20261020-WA0710.jpg",
+          "./images/movies and dramas/saree5/IMG-20261020-WA0711.jpg",
+          "./images/movies and dramas/saree5/IMG-20261020-WA0712.jpg",
+          "./images/movies and dramas/saree5/IMG-20261020-WA0713.jpg",
+          "./images/movies and dramas/saree5/IMG-20261020-WA0714.jpg",
+          "./images/movies and dramas/saree5/IMG-20261020-WA0715.jpg",
+          "./images/movies and dramas/saree5/IMG-20261020-WA0716.jpg",
+          "./images/movies and dramas/saree5/IMG-20261020-WA0717.jpg",
+          "./images/movies and dramas/saree5/IMG-20261020-WA0718.jpg"
+        ],
+        mudae: "Ganapati collection",
+        description: `New Launching Cuttdana Georgette Saree Collection
+
+Premium Pure Cutt Dana Sequence Georgette Saree Work (5.50 Mtr)
+
+Blouse: Cutt Dana Sequence Georgette With Full Stich (38" inch Up to 44" inch)`
+      },
+      {
+        id: "aesthetic-1",
+        category: "Aesthetic",
+        price: "₹1,199",
+        images: [
+          "./images/aesthetic/saree1/IMG-20261124-WA0145(1).jpg",
+          "./images/aesthetic/saree1/IMG-20261124-WA0146(1).jpg",
+          "./images/aesthetic/saree1/IMG-20261124-WA0147(1).jpg",
+          "./images/aesthetic/saree1/IMG-20261124-WA0148(1).jpg",
+          "./images/aesthetic/saree1/IMG-20261124-WA0149(1).jpg"
+        ],
+        mudae: "Ganapati collection",
+        description: "Tissue Silk C-Pallu Multi Emrodairy Work Saree With Silk Embroidery Work Blouse"
+      },
+      {
+        id: "aesthetic-2",
+        category: "Aesthetic",
+        price: "₹1,599",
+        images: [
+          "./images/aesthetic/saree2/IMG-20260821-WA0266.jpg",
+          "./images/aesthetic/saree2/IMG-20260821-WA0267.jpg",
+          "./images/aesthetic/saree2/IMG-20260821-WA0268.jpg",
+          "./images/aesthetic/saree2/IMG-20260821-WA0269.jpg",
+          "./images/aesthetic/saree2/IMG-20260821-WA0270.jpg",
+          "./images/aesthetic/saree2/IMG-20260821-WA0271.jpg"
+        ],
+        mudae: "Ganapati collection",
+        description: "Fabric - Fandy satin Silk Fabric Saree With Fancy Handwork (Bids)  All over work saree With Fancy Bids Work Blouse"
+      },
+      {
+        id: "aesthetic-3",
+        category: "Aesthetic",
+        price: "₹1,499",
+        images: [
+          "./images/aesthetic/saree3/IMG-20260728-WA0017.jpg",
+          "./images/aesthetic/saree3/IMG-20260728-WA0018.jpg",
+          "./images/aesthetic/saree3/IMG-20260728-WA0019.jpg",
+          "./images/aesthetic/saree3/IMG-20260728-WA0020.jpg",
+          "./images/aesthetic/saree3/IMG-20260728-WA0021.jpg",
+          "./images/aesthetic/saree3/IMG-20260728-WA0022.jpg",
+          "./images/aesthetic/saree3/IMG-20260728-WA0023.jpg",
+          "./images/aesthetic/saree3/IMG-20260728-WA0024.jpg",
+          "./images/aesthetic/saree3/IMG-20260728-WA0025.jpg",
+          "./images/aesthetic/saree3/IMG-20260728-WA0026.jpg",
+          "./images/aesthetic/saree3/IMG-20260728-WA0027.jpg",
+          "./images/aesthetic/saree3/IMG-20260728-WA0028.jpg",
+          "./images/aesthetic/saree3/IMG-20260728-WA0029.jpg",
+          "./images/aesthetic/saree3/IMG-20260728-WA0030(1).jpg",
+          "./images/aesthetic/saree3/IMG-20260728-WA0030.jpg",
+          "./images/aesthetic/saree3/IMG-20260728-WA0031(1).jpg",
+          "./images/aesthetic/saree3/IMG-20260728-WA0032.jpg"
+        ],
+        mudae: "Ganapati collection"
+      },
+      {
+        id: "aesthetic-4",
+        category: "Aesthetic",
+        price: "₹899",
+        images: [
+          "./images/aesthetic/saree4/IMG-20260719-WA0154(1).jpg",
+          "./images/aesthetic/saree4/IMG-20260719-WA0161(2).jpg",
+          "./images/aesthetic/saree4/IMG-20260719-WA0162(2).jpg",
+          "./images/aesthetic/saree4/IMG-20260719-WA0162(3).jpg",
+          "./images/aesthetic/saree4/IMG-20260719-WA0166(1).jpg",
+          "./images/aesthetic/saree4/IMG-20260719-WA0168(1).jpg"
+        ],
+        mudae: "Ganapati collection",
+        description: `Fabric: Carnchy chiffon
+
+Details :- Carnchy chiffon with multi embroidery work & Brush print saree with viscose sequence weaving blouse
+
+Saree length - 5.50 MTR
+Blouse length - 0.80 MTR
+
+💃 This saree will make you feel like a celebrity whenever you wear it 💃`
+      },
+      {
+        id: "aesthetic-5",
+        category: "Aesthetic",
+        price: "₹999",
+        images: [
+          "./images/aesthetic/saree5/IMG-20261205-WA1057.jpg",
+          "./images/aesthetic/saree5/IMG-20261205-WA1060(1).jpg",
+          "./images/aesthetic/saree5/IMG-20261205-WA1061(1).jpg",
+          "./images/aesthetic/saree5/IMG-20261205-WA1063(1).jpg",
+          "./images/aesthetic/saree5/IMG-20261205-WA1064(1).jpg",
+          "./images/aesthetic/saree5/IMG-20261205-WA1065(1).jpg",
+          "./images/aesthetic/saree5/IMG-20261205-WA1066(1).jpg",
+          "./images/aesthetic/saree5/IMG-20261205-WA1067(1).jpg",
+          "./images/aesthetic/saree5/IMG-20261205-WA1068.jpg",
+          "./images/aesthetic/saree5/IMG-20261205-WA1071(1).jpg",
+          "./images/aesthetic/saree5/IMG-20261205-WA1072(1).jpg",
+          "./images/aesthetic/saree5/IMG-20261205-WA1073(1).jpg",
+          "./images/aesthetic/saree5/IMG-20261205-WA1074(1).jpg",
+          "./images/aesthetic/saree5/IMG-20261205-WA1076.jpg",
+          "./images/aesthetic/saree5/IMG-20261205-WA1077.jpg",
+          "./images/aesthetic/saree5/IMG-20261205-WA1078.jpg",
+          "./images/aesthetic/saree5/IMG-20261205-WA1079(1).jpg",
+          "./images/aesthetic/saree5/IMG-20261205-WA1080(1).jpg",
+          "./images/aesthetic/saree5/IMG-20261205-WA1082(1).jpg",
+          "./images/aesthetic/saree5/IMG-20261205-WA1083.jpg",
+          "./images/aesthetic/saree5/IMG-20261205-WA1084(1).jpg",
+          "./images/aesthetic/saree5/IMG-20261205-WA1085.jpg",
+          "./images/aesthetic/saree5/IMG-20261205-WA1086(1).jpg",
+          "./images/aesthetic/saree5/IMG-20261205-WA1087.jpg",
+          "./images/aesthetic/saree5/IMG-20261205-WA1088(1).jpg",
+          "./images/aesthetic/saree5/IMG-20261205-WA1089.jpg",
+          "./images/aesthetic/saree5/IMG-20261205-WA1090(1).jpg",
+          "./images/aesthetic/saree5/IMG-20261205-WA1091(1).jpg",
+          "./images/aesthetic/saree5/IMG-20261205-WA1092(1).jpg",
+          "./images/aesthetic/saree5/IMG-20261205-WA1093.jpg",
+          "./images/aesthetic/saree5/IMG-20261205-WA1094(1).jpg",
+          "./images/aesthetic/saree5/IMG-20261205-WA1095(1).jpg",
+          "./images/aesthetic/saree5/IMG-20261205-WA1096(1).jpg",
+          "./images/aesthetic/saree5/IMG-20261205-WA1097(1).jpg",
+          "./images/aesthetic/saree5/IMG-20261205-WA1098.jpg",
+          "./images/aesthetic/saree5/IMG-20261205-WA1099(1).jpg",
+          "./images/aesthetic/saree5/IMG-20261205-WA1100.jpg",
+          "./images/aesthetic/saree5/IMG-20261205-WA1101(1).jpg",
+          "./images/aesthetic/saree5/IMG-20261205-WA1102(1).jpg",
+          "./images/aesthetic/saree5/IMG-20261205-WA1103.jpg",
+          "./images/aesthetic/saree5/IMG-20261205-WA1104(1).jpg",
+          "./images/aesthetic/saree5/IMG-20261205-WA1105(1).jpg",
+          "./images/aesthetic/saree5/IMG-20261205-WA1106(1).jpg",
+          "./images/aesthetic/saree5/IMG-20261205-WA1107(1).jpg",
+          "./images/aesthetic/saree5/IMG-20261205-WA1108(1).jpg",
+          "./images/aesthetic/saree5/IMG-20261205-WA1109(1).jpg",
+          "./images/aesthetic/saree5/IMG-20261205-WA1110(1).jpg",
+          "./images/aesthetic/saree5/IMG-20261205-WA1111(1).jpg",
+          "./images/aesthetic/saree5/IMG-20261205-WA1112.jpg",
+          "./images/aesthetic/saree5/IMG-20261205-WA1113(1).jpg",
+          "./images/aesthetic/saree5/IMG-20261205-WA1114(1).jpg",
+          "./images/aesthetic/saree5/IMG-20261205-WA1115(1).jpg",
+          "./images/aesthetic/saree5/IMG-20261205-WA1116(1).jpg",
+          "./images/aesthetic/saree5/IMG-20261205-WA1117.jpg",
+          "./images/aesthetic/saree5/IMG-20261205-WA1118(1).jpg",
+          "./images/aesthetic/saree5/IMG-20261205-WA1119(1).jpg",
+          "./images/aesthetic/saree5/IMG-20261205-WA1120(1).jpg",
+          "./images/aesthetic/saree5/IMG-20261205-WA1121(1).jpg",
+          "./images/aesthetic/saree5/IMG-20261205-WA1122(1).jpg",
+          "./images/aesthetic/saree5/IMG-20261205-WA1123.jpg",
+          "./images/aesthetic/saree5/IMG-20261205-WA1124(1).jpg",
+          "./images/aesthetic/saree5/IMG-20261205-WA1125(1).jpg",
+          "./images/aesthetic/saree5/IMG-20261205-WA1126(1).jpg",
+          "./images/aesthetic/saree5/IMG-20261205-WA1127(1).jpg"
+        ],
+        mudae: "Ganapati collection",
+        description: `Fabric - Soft Shinon Fabric With Beautiful Floral Print And Contrast Arco Cutwork Bordar With Contrast Blouse 👚`
+      },
+      {
+        id: "aesthetic-6",
+        category: "Aesthetic",
+        price: "₹1,199",
+        images: [
+          "./images/aesthetic/saree6/IMG-20260825-WA0693(1).jpg",
+          "./images/aesthetic/saree6/IMG-20260825-WA0694(1).jpg",
+          "./images/aesthetic/saree6/IMG-20260825-WA0695(1).jpg",
+          "./images/aesthetic/saree6/IMG-20260825-WA0696(1).jpg",
+          "./images/aesthetic/saree6/IMG-20260825-WA0697(1).jpg",
+          "./images/aesthetic/saree6/IMG-20260825-WA0698(1).jpg",
+          "./images/aesthetic/saree6/IMG-20260825-WA0699(1).jpg",
+          "./images/aesthetic/saree6/IMG-20260825-WA0700(1).jpg",
+          "./images/aesthetic/saree6/IMG-20260825-WA0701(1).jpg"
+        ],
+        mudae: "Ganapati collection",
+        description: `Fabric - Soft & smooth weightless chiffon floral digital print with beautiful handwork and Arco lace border
+
+Blouse - beautiful running print blouse with neck handwork and sleeves work
+
+Saree cut - 5.5 meter
+Blouse cut - 0.8 meter`
+      },
+      {
+        id: "aesthetic-7",
+        category: "Aesthetic",
+        price: "₹1,499",
+        images: [
+          "./images/aesthetic/saree7/IMG-20260821-WA0167(1).jpg",
+          "./images/aesthetic/saree7/IMG-20260821-WA0168.jpg",
+          "./images/aesthetic/saree7/IMG-20260821-WA0170.jpg",
+          "./images/aesthetic/saree7/IMG-20260821-WA0171(1).jpg",
+          "./images/aesthetic/saree7/IMG-20260821-WA0172(1).jpg",
+          "./images/aesthetic/saree7/IMG-20260821-WA0173.jpg",
+          "./images/aesthetic/saree7/IMG-20260821-WA0174.jpg",
+          "./images/aesthetic/saree7/IMG-20260821-WA0175(1).jpg",
+          "./images/aesthetic/saree7/IMG-20260821-WA0176(1).jpg",
+          "./images/aesthetic/saree7/IMG-20260821-WA0180.jpg"
+        ],
+        mudae: "Ganapati collection",
+        description: `100% Best Quality Product
+Savan Special Collection Arrival
+
+Fabric - Soft Fandy Sattin Fabric With Beautiful Peacock Digital Print With Heavy Siroski In Saree and Border With Contrast Runing Printed Blouse`
+      },
+      {
+        id: "fancy-1",
+        category: "Fancy",
+        price: "₹999",
+        images: [
+          "./images/fancy/saree1/IMG-20260825-WA0715(1).jpg",
+          "./images/fancy/saree1/IMG-20260825-WA0716(1).jpg",
+          "./images/fancy/saree1/IMG-20260825-WA0726(1).jpg",
+          "./images/fancy/saree1/IMG-20260825-WA0727(1).jpg",
+          "./images/fancy/saree1/IMG-20260825-WA0731(2).jpg",
+          "./images/fancy/saree1/IMG-20260825-WA0732(1).jpg",
+          "./images/fancy/saree1/IMG-20260825-WA0733(1).jpg",
+          "./images/fancy/saree1/IMG-20260825-WA0735(2).jpg",
+          "./images/fancy/saree1/IMG-20260825-WA0736.jpg",
+          "./images/fancy/saree1/IMG-20260825-WA0738(1).jpg",
+          "./images/fancy/saree1/IMG-20260825-WA0739(1).jpg",
+          "./images/fancy/saree1/IMG-20260825-WA0740(1).jpg",
+          "./images/fancy/saree1/IMG-20260825-WA0741(2).jpg"
+        ],
+        mudae: "Ganapati collection"
+      },
+      {
+        id: "fancy-2",
+        category: "Fancy",
+        price: "₹1,599",
+        images: [
+          "./images/fancy/saree2/IMG-20261205-WA1143.jpg",
+          "./images/fancy/saree2/IMG-20261205-WA1144.jpg",
+          "./images/fancy/saree2/IMG-20261205-WA1145.jpg",
+          "./images/fancy/saree2/IMG-20261205-WA1146.jpg",
+          "./images/fancy/saree2/IMG-20261205-WA1147.jpg",
+          "./images/fancy/saree2/IMG-20261205-WA1148.jpg",
+          "./images/fancy/saree2/IMG-20261205-WA1149.jpg",
+          "./images/fancy/saree2/IMG-20261205-WA1150.jpg"
+        ],
+        mudae: "Ganapati collection",
+        description: `Saree fabric :- soft fandy satin silk saree
+
+Blouse :- net with beautiful same saree color ribbion work n beads work designer blouse
+
+Blouse - 0.80 meter width 52” width`
+      },
+      {
+        id: "fancy-3",
+        category: "Fancy",
+        price: "₹1,599",
+        images: [
+          "./images/fancy/saree3/IMG-20261022-WA0057.jpg",
+          "./images/fancy/saree3/IMG-20261022-WA0058.jpg",
+          "./images/fancy/saree3/IMG-20261022-WA0059.jpg",
+          "./images/fancy/saree3/IMG-20261022-WA0060.jpg",
+          "./images/fancy/saree3/IMG-20261022-WA0061.jpg",
+          "./images/fancy/saree3/IMG-20261022-WA0062.jpg",
+          "./images/fancy/saree3/IMG-20261022-WA0063.jpg",
+          "./images/fancy/saree3/IMG-20261022-WA0064.jpg"
+        ],
+        mudae: "Ganapati collection",
+        description: `Catalog - Cow Gold Crush Saree
+
+Partywear trending fancy saree with cow figure 🐄 worked with running designer blouse
+
+Fabric is Gold crush · Party wear saree`
+      },
+      {
+        id: "fancy-4",
+        category: "Fancy",
+        price: "₹1,199",
+        images: [
+          "./images/fancy/saree4/IMG-20261020-WA0673.jpg",
+          "./images/fancy/saree4/IMG-20261020-WA0674.jpg",
+          "./images/fancy/saree4/IMG-20261020-WA0675.jpg",
+          "./images/fancy/saree4/IMG-20261020-WA0676.jpg",
+          "./images/fancy/saree4/IMG-20261020-WA0677.jpg",
+          "./images/fancy/saree4/IMG-20261020-WA0678.jpg",
+          "./images/fancy/saree4/IMG-20261020-WA0679.jpg"
+        ],
+        mudae: "Ganapati collection",
+        description: "Pure space fendy silk fabric with beads worked and viscose thread embroidered flower all over in saree with running blouse"
+      },
+      {
+        id: "fancy-5",
+        category: "Fancy",
+        price: "₹1,199",
+        images: [
+          "./images/fancy/saree5/IMG-20261020-WA0536.jpg",
+          "./images/fancy/saree5/IMG-20261020-WA0537.jpg",
+          "./images/fancy/saree5/IMG-20261020-WA0538.jpg",
+          "./images/fancy/saree5/IMG-20261020-WA0539.jpg",
+          "./images/fancy/saree5/IMG-20261020-WA0540.jpg",
+          "./images/fancy/saree5/IMG-20261020-WA0541.jpg",
+          "./images/fancy/saree5/IMG-20261020-WA0542.jpg",
+          "./images/fancy/saree5/IMG-20261020-WA0543.jpg",
+          "./images/fancy/saree5/IMG-20261020-WA0544.jpg",
+          "./images/fancy/saree5/IMG-20261020-WA0545.jpg",
+          "./images/fancy/saree5/IMG-20261020-WA0546.jpg",
+          "./images/fancy/saree5/IMG-20261020-WA0547.jpg",
+          "./images/fancy/saree5/IMG-20261020-WA0548.jpg"
+        ],
+        mudae: "Ganapati collection",
+        description: "Best Selling Premium Quality · Space Silk Saree Multi Sequence Full Worked With Contrast Blouse"
+      },
+      {
+        id: "fancy-6",
+        category: "Fancy",
+        price: "₹999",
+        images: [
+          "./images/fancy/saree6/IMG-20260827-WA0095(1).jpg",
+          "./images/fancy/saree6/IMG-20260827-WA0099(1).jpg",
+          "./images/fancy/saree6/IMG-20260827-WA0100(1).jpg",
+          "./images/fancy/saree6/IMG-20260827-WA0102(1).jpg",
+          "./images/fancy/saree6/IMG-20260827-WA0103(1).jpg",
+          "./images/fancy/saree6/IMG-20260827-WA0104(1).jpg",
+          "./images/fancy/saree6/IMG-20260827-WA0105(1).jpg",
+          "./images/fancy/saree6/IMG-20260827-WA0106(1).jpg",
+          "./images/fancy/saree6/IMG-20260827-WA0107(1).jpg",
+          "./images/fancy/saree6/IMG-20260827-WA0108(1).jpg",
+          "./images/fancy/saree6/IMG-20260827-WA0109(1).jpg"
+        ],
+        mudae: "Ganapati collection",
+        description: "Space Sattin silk Postion Digital Print Blouse"
+      },
+      {
+        id: "fancy-7",
+        category: "Fancy",
+        price: "₹1,499",
+        images: [
+          "./images/fancy/saree7/IMG-20261221-WA0008.jpg",
+          "./images/fancy/saree7/IMG-20261221-WA0009.jpg",
+          "./images/fancy/saree7/IMG-20261221-WA0010.jpg",
+          "./images/fancy/saree7/IMG-20261221-WA0011.jpg",
+          "./images/fancy/saree7/IMG-20261221-WA0012.jpg",
+          "./images/fancy/saree7/IMG-20261221-WA0013.jpg",
+          "./images/fancy/saree7/IMG-20261221-WA0014.jpg",
+          "./images/fancy/saree7/IMG-20261221-WA0015.jpg",
+          "./images/fancy/saree7/IMG-20261221-WA0016.jpg",
+          "./images/fancy/saree7/IMG-20261221-WA0017.jpg",
+          "./images/fancy/saree7/IMG-20261221-WA0018.jpg"
+        ],
+        mudae: "Ganapati collection",
+        description: "Fabric :- Space Silk Saree With Fancy Indian Bids (Bhungali Work) & Multi Sequince Embroderiy Work & Fancy Lace Work Border With Fancy Contrast Work Blouse"
+      },
+      {
+        id: "ethnic-1",
+        category: "Ethic",
+        price: "₹1,199",
+        images: [
+          "./images/ethnic/saree1/IMG-20261020-WA0526.jpg",
+          "./images/ethnic/saree1/IMG-20261020-WA0527.jpg",
+          "./images/ethnic/saree1/IMG-20261020-WA0528.jpg",
+          "./images/ethnic/saree1/IMG-20261020-WA0529.jpg",
+          "./images/ethnic/saree1/IMG-20261020-WA0530.jpg",
+          "./images/ethnic/saree1/IMG-20261020-WA0531.jpg",
+          "./images/ethnic/saree1/IMG-20261020-WA0532.jpg",
+          "./images/ethnic/saree1/IMG-20261020-WA0533.jpg",
+          "./images/ethnic/saree1/IMG-20261020-WA0534.jpg",
+          "./images/ethnic/saree1/IMG-20261020-WA0535.jpg"
+        ],
+        mudae: "Ganapati collection",
+        description: "Viscose Georgette Saree With same mashing Blouse"
+      },
+      {
+        id: "ethnic-2",
+        category: "Ethic",
+        price: "₹1,699",
+        images: [
+          "./images/ethnic/saree2/IMG-20261020-WA0748(1).jpg",
+          "./images/ethnic/saree2/IMG-20261020-WA0749(1).jpg",
+          "./images/ethnic/saree2/IMG-20261020-WA0750(1).jpg",
+          "./images/ethnic/saree2/IMG-20261020-WA0751(1).jpg",
+          "./images/ethnic/saree2/IMG-20261020-WA0752(1).jpg",
+          "./images/ethnic/saree2/IMG-20261020-WA0753(1).jpg",
+          "./images/ethnic/saree2/IMG-20261020-WA0754(1).jpg"
+        ],
+        mudae: "Ganapati collection",
+        description: "Pure Soft Khadi Georgette Silk Saree With Rich Zari Wooven Pallu Pairs With Fancy Tassels Having Zari Wooven Border With Zari  Textured Rangoli Weaving  body Saree With Running brocade Blouse"
+      },
+      {
+        id: "ethnic-3",
+        category: "Ethic",
+        price: "₹1,099",
+        images: [
+          "./images/ethnic/saree3/IMG-20260825-WA0524(1).jpg",
+          "./images/ethnic/saree3/IMG-20260825-WA0525(1).jpg",
+          "./images/ethnic/saree3/IMG-20260825-WA0526(1).jpg",
+          "./images/ethnic/saree3/IMG-20260825-WA0527(1).jpg",
+          "./images/ethnic/saree3/IMG-20260825-WA0528(1).jpg",
+          "./images/ethnic/saree3/IMG-20260825-WA0529(1).jpg",
+          "./images/ethnic/saree3/IMG-20260825-WA0530(1).jpg",
+          "./images/ethnic/saree3/IMG-20260825-WA0531(1).jpg",
+          "./images/ethnic/saree3/IMG-20260825-WA0532(1).jpg",
+          "./images/ethnic/saree3/IMG-20260825-WA0533(1).jpg",
+          "./images/ethnic/saree3/IMG-20260825-WA0534(1).jpg",
+          "./images/ethnic/saree3/IMG-20260825-WA0535(1).jpg",
+          "./images/ethnic/saree3/IMG-20260825-WA0536(1).jpg",
+          "./images/ethnic/saree3/IMG-20260825-WA0537(1).jpg",
+          "./images/ethnic/saree3/IMG-20260825-WA0538(1).jpg",
+          "./images/ethnic/saree3/IMG-20260825-WA0539(1).jpg",
+          "./images/ethnic/saree3/IMG-20260825-WA0540(1).jpg",
+          "./images/ethnic/saree3/IMG-20260825-WA0541(1).jpg",
+          "./images/ethnic/saree3/IMG-20260825-WA0542(1).jpg",
+          "./images/ethnic/saree3/IMG-20260825-WA0543(1).jpg"
+        ],
+        mudae: "Ganapati collection",
+        description: `Kubera pattu saree
+
+Fabric: SOFT SILK
+Design: BEAUTIFUL RICH PALLU & JACQUARD WORK ON ALL OVER THE SAREE
+Blouse: WOVEN FABRIC WITH EXCLUSIVE JACQUARD BORDER
+Saree Cut - 6.3 m
+Note - saree with tessle`
+      },
+      {
+        id: "ethnic-4",
+        category: "Ethic",
+        price: "₹1,099",
+        images: [
+          "./images/ethnic/saree4/IMG-20260825-WA2437(1).jpg",
+          "./images/ethnic/saree4/IMG-20260825-WA2438(1).jpg",
+          "./images/ethnic/saree4/IMG-20260825-WA2439(1).jpg",
+          "./images/ethnic/saree4/IMG-20260825-WA2440(1).jpg",
+          "./images/ethnic/saree4/IMG-20260825-WA2441(1).jpg",
+          "./images/ethnic/saree4/IMG-20260825-WA2442(1).jpg",
+          "./images/ethnic/saree4/IMG-20260825-WA2443(1).jpg",
+          "./images/ethnic/saree4/IMG-20260825-WA2444(1).jpg",
+          "./images/ethnic/saree4/IMG-20260825-WA2445(1).jpg",
+          "./images/ethnic/saree4/IMG-20260825-WA2446(1).jpg",
+          "./images/ethnic/saree4/IMG-20260825-WA2447(1).jpg",
+          "./images/ethnic/saree4/IMG-20260825-WA2448(1).jpg"
+        ],
+        mudae: "Ganapati collection",
+        description: `Catalog - Epic Kanchipuram Organza
+
+Pure Kanchipuram organza with jacquard weaving border with running blouse saree with trending flower threads embroidered worked
+
+Saree with tassels`
+      },
+      {
+        id: "ethnic-5",
+        category: "Ethic",
+        price: "₹999",
+        images: [
+          "./images/ethnic/saree5/IMG-20260821-WA0090.jpg",
+          "./images/ethnic/saree5/IMG-20260821-WA0091.jpg",
+          "./images/ethnic/saree5/IMG-20260821-WA0092.jpg",
+          "./images/ethnic/saree5/IMG-20260821-WA0093.jpg",
+          "./images/ethnic/saree5/IMG-20260821-WA0095.jpg",
+          "./images/ethnic/saree5/IMG-20260821-WA0096.jpg",
+          "./images/ethnic/saree5/IMG-20260821-WA0097.jpg",
+          "./images/ethnic/saree5/IMG-20260821-WA0098.jpg",
+          "./images/ethnic/saree5/IMG-20260821-WA0099.jpg",
+          "./images/ethnic/saree5/IMG-20260821-WA0100.jpg",
+          "./images/ethnic/saree5/IMG-20260821-WA0101.jpg",
+          "./images/ethnic/saree5/IMG-20260821-WA0102.jpg",
+          "./images/ethnic/saree5/IMG-20260821-WA0103.jpg",
+          "./images/ethnic/saree5/IMG-20260821-WA0104.jpg"
+        ],
+        mudae: "Ganapati collection",
+        description: `Pure Soft Marshmallow mangalsutra with All Over Lining Jari Viving
+With Jequard Viving boder
+
+Teamed Attached With Contact Lining Viving Blouse
+
+Colour :- 6`
+      },
+      {
+        id: "ethnic-6",
+        category: "Ethic",
+        price: "₹1,299",
+        images: [
+          "./images/ethnic/saree6/IMG-20260821-WA0250.jpg",
+          "./images/ethnic/saree6/IMG-20260821-WA0251.jpg",
+          "./images/ethnic/saree6/IMG-20260821-WA0252.jpg",
+          "./images/ethnic/saree6/IMG-20260821-WA0253.jpg",
+          "./images/ethnic/saree6/IMG-20260821-WA0254(2).jpg",
+          "./images/ethnic/saree6/IMG-20260821-WA0255.jpg",
+          "./images/ethnic/saree6/IMG-20260821-WA0256.jpg",
+          "./images/ethnic/saree6/IMG-20260821-WA0257.jpg",
+          "./images/ethnic/saree6/IMG-20260821-WA0258.jpg",
+          "./images/ethnic/saree6/IMG-20260821-WA0259.jpg",
+          "./images/ethnic/saree6/IMG-20260821-WA0260.jpg",
+          "./images/ethnic/saree6/IMG-20260821-WA0261.jpg",
+          "./images/ethnic/saree6/IMG-20260821-WA0262.jpg",
+          "./images/ethnic/saree6/IMG-20260821-WA0263.jpg",
+          "./images/ethnic/saree6/IMG-20260821-WA0264.jpg",
+          "./images/ethnic/saree6/IMG-20260821-WA0265.jpg"
+        ],
+        mudae: "Ganapati collection",
+        description: "Fabric - Soft Silk Jaquard Weaving Fabric With Beautiful Colours And Contrast Weaving Border & Blouse"
+      },
+      {
+        id: "simple-1",
+        category: "Simple",
+        price: "₹899",
+        images: [
+          "./images/simple/saree1/IMG-20261122-WA0230.jpg",
+          "./images/simple/saree1/IMG-20261122-WA0231.jpg",
+          "./images/simple/saree1/IMG-20261122-WA0232.jpg",
+          "./images/simple/saree1/IMG-20261122-WA0233.jpg",
+          "./images/simple/saree1/IMG-20261122-WA0234.jpg",
+          "./images/simple/saree1/IMG-20261122-WA0235.jpg",
+          "./images/simple/saree1/IMG-20261122-WA0236.jpg",
+          "./images/simple/saree1/IMG-20261122-WA0237.jpg",
+          "./images/simple/saree1/IMG-20261122-WA0238.jpg",
+          "./images/simple/saree1/IMG-20261122-WA0239.jpg",
+          "./images/simple/saree1/IMG-20261122-WA0240.jpg",
+          "./images/simple/saree1/IMG-20261122-WA0241.jpg",
+          "./images/simple/saree1/IMG-20261122-WA0242.jpg",
+          "./images/simple/saree1/IMG-20261122-WA0243.jpg"
+        ],
+        mudae: "Ganapati collection",
+        description: `Saree Fabric: Handloom Khadi Cotton Saree
+
+Blouse: Cotton with Embroidery work unsttich`
+      },
+      {
+        id: "simple-2",
+        category: "Simple",
+        price: "₹999",
+        images: [
+          "./images/simple/saree2/IMG-20260811-WA0091(1).jpg",
+          "./images/simple/saree2/IMG-20260811-WA0099(1).jpg",
+          "./images/simple/saree2/IMG-20260811-WA0101(1).jpg",
+          "./images/simple/saree2/IMG-20260811-WA0104(1).jpg",
+          "./images/simple/saree2/IMG-20260811-WA0122(1).jpg",
+          "./images/simple/saree2/IMG-20260827-WA0111(1).jpg",
+          "./images/simple/saree2/IMG-20260827-WA0112(1).jpg",
+          "./images/simple/saree2/IMG-20260827-WA0114(1).jpg"
+        ],
+        mudae: "Ganapati collection",
+        description: `PRESENTING NEW Handloom Khadi COTTON Saree (Half and Half saree)
+
+Saree Fabric: KHADI COTTON
+Blouse Fabric: Running COTTON (Unstich blouse, pallu clr blouse matching)
+Weight: 550 GRAM APPROX`
+      }
+    ];
+
+    let activeCategory = "All";
+    const slideIndex = {};
+    const descOpen = {};
+    sarees.forEach((s) => {
+      slideIndex[s.id] = 0;
+      descOpen[s.id] = false;
+    });
+
+    const filtersEl = document.getElementById("filters");
+    const catalogEl = document.getElementById("catalog");
+    const countEl = document.getElementById("count");
+    const lightboxEl = document.getElementById("lightbox");
+    const lbStageEl = document.getElementById("lbStage");
+    const lbCloseEl = document.getElementById("lbClose");
+
+    function isVideo(src) {
+      return /\.(mp4|webm|ogg)(\?.*)?$/i.test(src);
+    }
+
+    function buildWhatsAppUrl(item) {
+      const text = `Hi Yollora Rosy, I'd like to inquire about ${item.category} (${item.id}) priced at ${item.price}.`;
+      return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(text)}`;
+    }
+
+    function renderFilters() {
+      filtersEl.innerHTML = "";
+      CATEGORIES.forEach((cat) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = `filter-btn${cat === activeCategory ? " active" : ""}`;
+        btn.textContent = cat;
+        btn.addEventListener("click", () => {
+          activeCategory = cat;
+          renderFilters();
+          renderCatalog();
+        });
+        filtersEl.appendChild(btn);
+      });
+    }
+
+    function renderCatalog() {
+      const visible =
+        activeCategory === "All"
+          ? sarees
+          : sarees.filter((item) => item.category === activeCategory);
+
+      // Styled console summary & table
+      console.clear();
+      console.log(
+        "%c YOLLORA ROSY %c Internal Catalog View ",
+        "background:#8c4a52; color:#fff; font-weight:bold; padding:4px 8px; border-radius:4px 0 0 4px;",
+        "background:#1f1a18; color:#faf7f4; padding:4px 8px; border-radius:0 4px 4px 0;"
+      );
+      console.log(
+        `%cShowing ${visible.length} ${visible.length === 1 ? "piece" : "pieces"} in "${activeCategory}"`,
+        "color:#6e625c; font-style:italic; margin-bottom:4px;"
+      );
+      console.table(
+        visible.map((item) => ({
+          ID: item.id,
+          Category: item.category,
+          Price: item.price,
+          Photos: item.images.filter((s) => !isVideo(s)).length,
+          Videos: item.images.filter(isVideo).length,
+          Supplier: item.mudae
+        }))
+      );
+
+      countEl.textContent = `${visible.length} ${visible.length === 1 ? "piece" : "pieces"}`;
+      catalogEl.innerHTML = "";
+
+      if (visible.length === 0) {
+        catalogEl.innerHTML = `<p class="count">No sarees in this category yet.</p>`;
+        return;
+      }
+
+      visible.forEach((item) => {
+        const total = item.images.length;
+        const current = slideIndex[item.id] % total;
+        const currentSrc = item.images[current];
+
+        const card = document.createElement("article");
+        card.className = "card";
+
+        const gallery = document.createElement("div");
+        gallery.className = "gallery";
+
+        if (isVideo(currentSrc)) {
+          const video = document.createElement("video");
+          video.src = currentSrc;
+          video.controls = true;
+          video.playsInline = true;
+          video.preload = "metadata";
+          video.setAttribute("aria-label", `${item.category} video ${current + 1}`);
+          gallery.appendChild(video);
+        } else {
+          const img = document.createElement("img");
+          img.src = currentSrc;
+          img.alt = `${item.category} photo ${current + 1}`;
+          img.loading = "lazy";
+          img.addEventListener("click", () => openLightbox(currentSrc, img.alt));
+          gallery.appendChild(img);
+        }
+
+        if (total > 1) {
+          const prev = document.createElement("button");
+          prev.type = "button";
+          prev.className = "nav-btn prev";
+          prev.setAttribute("aria-label", "Previous photo");
+          prev.textContent = "‹";
+          prev.addEventListener("click", (e) => {
+            e.stopPropagation();
+            slideIndex[item.id] = (current - 1 + total) % total;
+            renderCatalog();
+          });
+
+          const next = document.createElement("button");
+          next.type = "button";
+          next.className = "nav-btn next";
+          next.setAttribute("aria-label", "Next photo");
+          next.textContent = "›";
+          next.addEventListener("click", (e) => {
+            e.stopPropagation();
+            slideIndex[item.id] = (current + 1) % total;
+            renderCatalog();
+          });
+
+          const dots = document.createElement("div");
+          dots.className = "dots";
+          item.images.forEach((_, idx) => {
+            const dot = document.createElement("button");
+            dot.type = "button";
+            dot.className = `dot${idx === current ? " active" : ""}`;
+            dot.setAttribute("aria-label", `View photo ${idx + 1}`);
+            dot.addEventListener("click", (e) => {
+              e.stopPropagation();
+              slideIndex[item.id] = idx;
+              renderCatalog();
+            });
+            dots.appendChild(dot);
+          });
+
+          gallery.append(prev, next, dots);
+        }
+
+        const body = document.createElement("div");
+        body.className = "card-body";
+
+        const meta = document.createElement("div");
+        meta.className = "meta";
+        meta.innerHTML = `
+          <span class="category">${item.category}</span>
+          <span class="price">${item.price}</span>
+        `;
+
+        const desc = document.createElement("p");
+        desc.className = "desc";
+        desc.textContent = item.mudae;
+
+        body.append(meta, desc);
+
+        if (item.description) {
+          const isOpen = Boolean(descOpen[item.id]);
+          const toggleBtn = document.createElement("button");
+          toggleBtn.type = "button";
+          toggleBtn.className = "desc-toggle";
+          toggleBtn.setAttribute("aria-expanded", String(isOpen));
+          toggleBtn.textContent = isOpen ? "Hide description" : "Description";
+          toggleBtn.addEventListener("click", () => {
+            descOpen[item.id] = !isOpen;
+            renderCatalog();
+          });
+
+          const panel = document.createElement("div");
+          panel.className = `desc-panel${isOpen ? " open" : ""}`;
+          panel.textContent = item.description;
+
+          body.append(toggleBtn, panel);
+        }
+
+        const wa = document.createElement("a");
+        wa.className = "wa-btn";
+        wa.href = buildWhatsAppUrl(item);
+        wa.target = "_blank";
+        wa.rel = "noopener noreferrer";
+        wa.textContent = "Inquire on WhatsApp";
+
+        body.append(wa);
+        card.append(gallery, body);
+        catalogEl.appendChild(card);
+      });
+    }
+
+    function openLightbox(src, alt) {
+      lbStageEl.innerHTML = "";
+      if (isVideo(src)) {
+        const video = document.createElement("video");
+        video.src = src;
+        video.controls = true;
+        video.autoplay = true;
+        video.playsInline = true;
+        lbStageEl.appendChild(video);
+      } else {
+        const img = document.createElement("img");
+        img.src = src;
+        img.alt = alt;
+        lbStageEl.appendChild(img);
+      }
+      lightboxEl.classList.add("open");
+      lightboxEl.setAttribute("aria-hidden", "false");
+    }
+
+    function closeLightbox() {
+      const video = lbStageEl.querySelector("video");
+      if (video) video.pause();
+      lbStageEl.innerHTML = "";
+      lightboxEl.classList.remove("open");
+      lightboxEl.setAttribute("aria-hidden", "true");
+    }
+
+    lbCloseEl.addEventListener("click", closeLightbox);
+    lightboxEl.addEventListener("click", (e) => {
+      if (e.target === lightboxEl) closeLightbox();
+    });
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") closeLightbox();
+    });
+
+    renderFilters();
+    renderCatalog();
+  </script>
+</body>
+</html>
